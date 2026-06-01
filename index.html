@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Hello World!");
+
+        function getRandomNumber(max){
+            return   Math.floor(Math.random() * max);
+        }
+
+       function getComputerChoice(){
+         let random = getRandomNumber(3);
+         let choice;
+         if (random === 0){
+            choice = "Rock";
+         } else if (random === 1){
+            choice = "Paper";
+         }  else if (random === 2){
+            choice = "Scissor";
+         } 
+
+         return choice;
+
+        }
+         let computer = getComputerChoice(); 
+  
+    
+
+        function getHumanChoice(){
+            let humanAnswer = prompt("Enter your choice (Rock, Paper or Scissor)");
+            console.log(humanAnswer);
+           return humanAnswer;
+         
+        }
+        let human =  getHumanChoice();
+       
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function playRound(humanChoice, computerChoice){
+            
+        }
+  
+    </script>
+</body>
+</html>
