@@ -13,6 +13,7 @@
             return   Math.floor(Math.random() * max);
         }
 
+       
        function getComputerChoice(){
          let random = getRandomNumber(3);
          let choice;
@@ -27,9 +28,8 @@
          return choice;
 
         }
-         let computer = getComputerChoice(); 
+     
   
-    
 
         function getHumanChoice(){
             let humanAnswer = prompt("Enter your choice (Rock, Paper or Scissor)");
@@ -37,15 +37,72 @@
            return humanAnswer;
          
         }
-        let human =  getHumanChoice();
+
        
         let humanScore = 0;
         let computerScore = 0;
 
         function playRound(humanChoice, computerChoice){
             
+            if(humanChoice.toUpperCase() === "ROCK" && computerChoice.toUpperCase() === "PAPER"){
+                computerScore++;
+                alert ("You lose! Paper beats Rock");
+            } else if (humanChoice.toUpperCase() === "ROCK" && computerChoice.toUpperCase() === "SCISSOR"){
+                humanScore++;
+                alert("You win! Rock beats Scissor!");
+            } else if (humanChoice.toUpperCase() === "ROCK" && computerChoice.toUpperCase() === "ROCK"){
+                alert("It's a TIE!");
+            } else if (humanChoice.toUpperCase() === "PAPER" && computerChoice.toUpperCase() === "PAPER"){
+                 alert("It's a TIE!");
+            } else if (humanChoice.toUpperCase() === "PAPER" && computerChoice.toUpperCase() === "SCISSOR"){
+               computerScore++;
+                alert ("You lose! Scissor beats Paper");
+            } else if (humanChoice.toUpperCase() === "PAPER" && computerChoice.toUpperCase() === "ROCK"){
+                humanScore++;
+                alert("You win! Paper beats Rock");
+            } else if (humanChoice.toUpperCase() === "SCISSOR" && computerChoice.toUpperCase() === "PAPER"){
+                humanScore++;
+                alert("You win! Scissor beats Paper");
+            } else if (humanChoice.toUpperCase() === "SCISSOR" && computerChoice.toUpperCase() === "SCISSOR"){
+                 alert("It's a TIE!");
+            } else if (humanChoice.toUpperCase() === "SCISSOR" && computerChoice.toUpperCase() === "ROCK"){
+                computerScore++;
+                alert ("You lose! Rock beats Scissor");
+            } 
+
+          
         }
-  
+
+    
+        
+           
+          
+            
+            function playGame (){
+                for (let i =1; i <= 5; i++){
+                    alert(`Round ${i}. Fight!`);
+                    let human = getHumanChoice();
+                    let computer = getComputerChoice();
+
+                    
+                    playRound(human, computer);
+
+                    if (i === 5){
+                        if (humanScore > computerScore) {
+                            alert(`CONGRATULATIONS, YOU WON!!!!\nYour score : ${humanScore} vs Computer score: ${computerScore}`)
+                        } else if (humanScore < computerScore) {
+                            alert(`SORRY, YOU LOSE TT\nYour score : ${humanScore} vs Computer score: ${computerScore}`)
+                        } else {
+                            alert(`IT'S A TIE!\n Your score : ${humanScore} vs Computer score: ${computerScore}`)
+                        }
+                    }
+
+                }
+            }
+
+            playGame();
+
+
     </script>
 </body>
 </html>
